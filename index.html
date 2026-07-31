@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>배움터 관리자 - 교육 수료증 발급</title>
+  <style>
+    :root{--green:#0b4a3c;--green2:#146653;--mint:#12b8a5;--bg:#f5f7f9;--line:#dfe5e8;--text:#18212b;--muted:#718096;--red:#ef4444;--blue:#3478f6}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Arial,"Noto Sans KR",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.top{height:61px;background:#0f5546;color:#fff;display:flex;align-items:center;padding:0 48px}
+    .brand{font-size:22px;font-weight:800;display:flex;align-items:center;gap:9px}.cap{width:29px;height:29px;border-radius:4px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:19px}
+    .brand small{font-size:13px;color:#a9c8c0;font-weight:500}.nav{margin-left:auto;height:100%;display:flex}.nav span{display:flex;align-items:center;padding:0 23px;font-weight:700}.nav .on{background:rgba(255,255,255,.13);border-bottom:3px solid #b8d0ca}
+    .meta{height:37px;background:#073f34;color:#a7c0bb;display:flex;align-items:center;padding:0 48px;gap:0;font-size:12px}.meta div{padding:0 30px;border-left:1px solid rgba(255,255,255,.13)}.meta div:first-child{padding-left:0;border:0}.meta b{color:#fff;margin-left:6px}.meta .accent{color:#5de1c8}
+    main{padding:20px 48px 52px;max-width:1600px;margin:auto}.titleline{display:flex;align-items:center;justify-content:space-between}.titleline h1{font-size:24px;font-style:italic;margin:0}.actions{display:flex;gap:8px}.btn{height:38px;padding:0 15px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:700;color:#25313d}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.danger{background:#fff1f1;color:#ef3f42;border-color:#ffd0d0}.btn.soft{background:#f0f2f4}.btn:disabled{opacity:.42;cursor:not-allowed}
+    .tabs{display:flex;margin-top:19px;border-bottom:1px solid var(--line);gap:4px}.tab{border:0;background:transparent;padding:13px 21px;color:#647383;font-weight:700;border-bottom:3px solid transparent}.tab.active{color:var(--green);border-color:var(--green)}
+    .panel{display:none}.panel.active{display:block}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:24px 26px;box-shadow:0 1px 2px #0000000a}.card label{font-size:12px;color:#8793a3;font-weight:700}.card strong{display:block;font-size:28px;margin-top:5px}.card .ok{color:#089c89}.card .bad{color:var(--red)}
+    .filters{background:#fff;border:1px solid var(--line);border-radius:11px;padding:19px;margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:14px;align-items:end}.field label{font-size:12px;color:#687689;font-weight:700;display:block;margin:0 0 7px 3px}.field input,.field select{width:100%;height:38px;border:0;border-radius:6px;background:#f6f8f9;padding:0 12px;color:#26323e;outline:0}.field input:focus,.field select:focus{box-shadow:0 0 0 2px #96d7ca}
+    .tablebox{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}.toolbar{padding:14px 18px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:10px}.toolbar .count{color:#647383}.toolbar b{color:var(--green)}.toolbar .right{margin-left:auto}.table-scroll{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:980px}th{text-align:left;padding:14px 15px;color:#657386;background:#fbfcfd;font-size:12px;font-style:italic;border-bottom:1px solid var(--line)}td{padding:13px 15px;border-bottom:1px solid #edf0f2;color:#526070}tr:last-child td{border-bottom:0}td.name{font-weight:800;color:#172331}.name-link{border:0;background:transparent;color:#172331;font-weight:800;padding:0;text-decoration:underline;text-decoration-color:#b8c7c3;text-underline-offset:3px}.center{text-align:center}
+    .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}.badge:before{display:grid;place-items:center;width:13px;height:13px;border-radius:50%;color:#fff;font-size:9px;line-height:1}.badge.ok{background:#e9faf2;color:#08a35f;border:1px solid #c8f1dc}.badge.ok:before{content:"✓";background:#09ac69}.badge.bad{background:#fff0f0;color:#ef3f42;border:1px solid #ffd3d3}.badge.bad:before{content:"×";background:#f04446}.badge-button{border:0;cursor:pointer}.course-btn{border:0;background:#eef6f4;color:var(--green2);padding:7px 11px;border-radius:7px;font-weight:800}.print-one{border:1px solid #cbd6d3;background:#fff;color:var(--green);padding:7px 11px;border-radius:7px;font-weight:800}.print-one:disabled{color:#a7b0b8}.number-cell{display:flex;align-items:center;gap:14px}
+    .detail td{padding:0;background:#f4faf8}.detail-wrap{padding:12px 32px 18px 77px}.course-table{background:#fff;border:1px solid #dce8e4;border-radius:8px;overflow:hidden}.course-row{display:grid;grid-template-columns:42px 2fr 1fr 1fr 1fr 1fr;align-items:center;padding:11px 15px;border-bottom:1px solid #e8efed}.course-row:last-child{border:0}.course-head{background:#edf6f3;color:#536c66;font-size:12px;font-weight:800}.progress{height:7px;background:#edf0f2;border-radius:9px;overflow:hidden;width:90px;display:inline-block;margin-right:7px}.progress i{display:block;width:100%;height:100%;background:var(--mint)}
+    .empty-note{padding:42px;color:#83909d;text-align:center}.toast{position:fixed;right:28px;bottom:28px;background:#172d27;color:#fff;padding:13px 18px;border-radius:9px;box-shadow:0 8px 30px #0003;display:none}.modal-bg{position:fixed;inset:0;background:#0b1b1866;display:none;align-items:center;justify-content:center;z-index:20}.modal{width:min(470px,calc(100% - 32px));background:#fff;border-radius:14px;padding:25px;box-shadow:0 24px 70px #0004}.modal.wide{width:min(860px,calc(100% - 32px));padding:0;overflow:hidden}.modal h2{margin:0 0 8px}.modal-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0}.modal-close{border:0;background:transparent;font-size:24px;color:#8b96a3}.learner-info{padding:15px 24px;border-bottom:1px solid var(--line);display:flex;gap:28px;font-size:13px}.detail-body{padding:18px 24px}.detail-footer{padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between}.summary{background:#f3f7f6;border-radius:9px;padding:16px;margin:18px 0}.summary div{display:flex;justify-content:space-between;margin:7px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+    @media(max-width:900px){.top{padding:0 18px}.nav span:not(.on){display:none}.meta{padding:0 18px}.meta div:nth-child(n+3){display:none}main{padding:18px}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.actions .soft{display:none}} 
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="cap">🎓</span>배움터 <small>관리자</small></div>
+    <nav class="nav"><span>⌁ 전체학습현황</span><span>♣ 학습자관리</span><span class="on">▣ 법정의무교육</span><span>✎ 콘텐츠 입력</span><span>⚙ 설정</span></nav>
+  </header>
+  <div class="meta"><div>법인명:<b>바른</b></div><div>관리자 ID:<b>최근혜 (B24008)</b></div><div>전체 학습자 수:<b class="accent">2843</b></div><div>법정의무교육 기간:<b>2026.04.13 ~ 2026.12.31</b></div></div>
+  <main>
+    <div class="titleline">
+      <h1>법정의무교육</h1>
+      <div class="actions"><button class="btn primary" id="topPrint">▣ 선택 직원 이수확인서 출력</button><button class="btn danger" id="notifyIncomplete">🔔 미수료자 알림 (348명)</button></div>
+    </div>
+    <div class="tabs">
+      <button class="tab" data-tab="status">법정의무교육 현황</button>
+      <button class="tab active" data-tab="cert">삼안 온라인 교육</button>
+    </div>
+
+    <section id="cert" class="panel active">
+      <div class="cards">
+        <div class="card"><label>삼안 전체 대상자</label><strong>1,284명</strong></div>
+        <div class="card"><label>교육 1개 이상 수료</label><strong class="ok">936명</strong></div>
+        <div class="card"><label>수료 교육 없음</label><strong class="bad">348명</strong></div>
+      </div>
+      <div class="filters">
+        <div class="field"><label>기준연도</label><select><option>2026</option><option>2025</option></select></div>
+        <div class="field"><label>부서</label><select id="dept"><option value="">전체</option><option>기술개발센터</option><option>경영지원부</option><option>총괄기획실</option></select></div>
+        <div class="field"><label>성명</label><input id="personFilter" placeholder="성명"></div>
+        <div class="field"><label>수료여부</label><select id="statusFilter"><option value="">전체</option><option value="수료">수료</option><option value="미수료">미수료</option></select></div>
+        <button class="btn primary" id="search">조회</button>
+      </div>
+      <div class="tablebox">
+        <div class="toolbar"><label><input type="checkbox" id="selectAll"> 수료자 전체 선택</label><span class="count">조회 결과 <b id="resultCount">6</b>명</span><span class="right">선택한 직원 <b id="selectedCount">0</b>명 · 이수확인서 <b id="documentCount">0</b>장</span></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>순번</th><th>성명</th><th>사번</th><th>부서</th><th>수료구분</th></tr></thead>
+          <tbody id="people"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="status" class="panel">
+      <div class="cards"><div class="card"><label>전체 대상자</label><strong>80</strong></div><div class="card"><label>수료 완료</label><strong class="ok">8</strong></div><div class="card"><label>미수료</label><strong class="bad">72명</strong></div></div>
+      <div class="tablebox"><div class="empty-note">기존 법정의무교육 현황 화면은 현재와 동일하게 유지됩니다.</div></div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="modal-bg" id="detailModal">
+    <div class="modal wide">
+      <div class="modal-head"><h2>온라인 교육 이수 상세</h2><button class="modal-close" id="detailClose" aria-label="닫기">×</button></div>
+      <div class="learner-info" id="learnerInfo"></div>
+      <div class="detail-body" id="detailBody"></div>
+      <div class="detail-footer"><button class="btn primary" id="detailPrint">▣ 수료증 출력</button><button class="btn soft" id="detailCloseBottom">닫기</button></div>
+    </div>
+  </div>
+  <div class="modal-bg" id="modal"><div class="modal"><h2>이수확인서 출력 확인</h2><p>직원별 수료 교육 전체를 한 장의 확인서에 담습니다.</p><div class="summary"><div><span>선택 직원</span><b id="modalPeople">0명</b></div><div><span>포함 교육</span><b id="modalCourses">0건</b></div><div><span>생성 확인서</span><b id="modalPages">0장</b></div></div><div class="modal-actions"><button class="btn" id="cancel">취소</button><button class="btn primary" id="confirm">인쇄 화면 열기</button></div></div></div>
+  <script>
+    const data=[
+      {name:"김근형",id:"B20311",dept:"기술개발센터",courses:[["공정거래 및 윤리경영","직무공통","2026-07-22","2시간"],["개인정보 보호교육","법정의무","2026-06-18","1시간"]]},
+      {name:"권혁진",id:"B20304",dept:"총괄기획실",courses:[["직장 내 괴롭힘 예방교육","법정의무","2026-07-15","1시간"],["ESG 경영의 이해","직무공통","2026-05-28","2시간"],["정보보안 기본교육","직무공통","2026-04-11","1시간"]]},
+      {name:"이준희",id:"B18302",dept:"경영지원부",courses:[["개인정보 보호교육","법정의무","2026-06-20","1시간"]]},
+      {name:"김영배",id:"B20327",dept:"기술개발센터",courses:[]},
+      {name:"전미현",id:"B20328",dept:"경영지원부",courses:[["안전보건 기본교육","안전교육","2026-05-09","2시간"]]},
+      {name:"주상구",id:"B20330",dept:"총괄기획실",courses:[]}
+    ];
+    let visible=[...data],selected=new Set(),currentDetailId=null;
+    const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+    function render(){
+      $("#people").innerHTML=visible.map((p,index)=>{
+        const done=p.courses.length>0,last=done?p.courses.map(c=>c[2]).sort().at(-1):"-";
+        return `<tr><td><span class="number-cell"><input class="person-check" data-person="${p.id}" type="checkbox" ${selected.has(p.id)?"checked":""} ${done?"":"disabled"}><span>${index+1}</span></span></td><td class="name">${p.name}</td><td>${p.id}</td><td>${p.dept}</td><td><button class="badge badge-button ${done?"ok":"bad"}" data-detail="${p.id}">${done?"수료":"미수료"}</button></td></tr>`
+      }).join("");
+      $("#resultCount").textContent=visible.length;updateCount();
+    }
+    function updateCount(){$("#selectedCount").textContent=selected.size;$("#documentCount").textContent=selected.size}
+    document.addEventListener("click",e=>{
+      const t=e.target;
+      if(t.matches(".tab")){$$(".tab").forEach(x=>x.classList.toggle("active",x===t));$$(".panel").forEach(x=>x.classList.toggle("active",x.id===t.dataset.tab))}
+      if(t.dataset.detail){showDetail(t.dataset.detail)}
+      if(t.matches(".person-check")){t.checked?selected.add(t.dataset.person):selected.delete(t.dataset.person);render()}
+    });
+    $("#selectAll").onchange=e=>{visible.filter(p=>p.courses.length).forEach(p=>e.target.checked?selected.add(p.id):selected.delete(p.id));render()};
+    $("#search").onclick=()=>{const q=$("#personFilter").value.trim().toLowerCase(),dept=$("#dept").value,status=$("#statusFilter").value;visible=data.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!dept||p.dept===dept)&&(!status||(p.courses.length?"수료":"미수료")===status));render()};
+    function showDetail(id){
+      const p=data.find(x=>x.id===id);
+      currentDetailId=id;
+      $("#learnerInfo").innerHTML=`<span><b>성명:</b> ${p.name}</span><span><b>사번:</b> ${p.id}</span><span><b>부서명:</b> ${p.dept}</span>`;
+      $("#detailBody").innerHTML=p.courses.length?`<div class="course-table"><div class="course-row course-head"><span>NO</span><span>교육과정명</span><span>학습시간</span><span>진도율</span><span>학습완료일</span><span>수료구분</span></div>${p.courses.map((c,i)=>`<div class="course-row"><span>${i+1}</span><b>${c[0]}</b><span>${c[3]}</span><span><i class="progress"><i></i></i>100%</span><span>${c[2]}</span><span><span class="badge ok">수료</span></span></div>`).join("")}</div>`:`<div class="empty-note">수강 완료 교육이 없습니다.</div>`;
+      $("#detailPrint").style.display=p.courses.length?"inline-block":"none";
+      $("#detailModal").style.display="flex";
+    }
+    function showModal(){if(!selected.size){showToast("출력할 직원을 먼저 선택해 주세요.");return}const people=data.filter(p=>selected.has(p.id)),courseCount=people.reduce((n,p)=>n+p.courses.length,0);$("#modalPeople").textContent=people.length+"명";$("#modalCourses").textContent=courseCount+"건";$("#modalPages").textContent=people.length+"장";$("#modal").style.display="flex"}
+    function printDocuments(){const people=data.filter(p=>selected.has(p.id));localStorage.setItem("samanPrintPeople",JSON.stringify(people));window.open("saman-training-confirmation.html?batch="+people.map(p=>p.id).join(","),"_blank")}
+    $("#topPrint").onclick=showModal;$("#cancel").onclick=()=>$("#modal").style.display="none";$("#confirm").onclick=()=>{$("#modal").style.display="none";printDocuments()};
+    $("#modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.style.display="none"};
+    $("#detailClose").onclick=()=>$("#detailModal").style.display="none";
+    $("#detailCloseBottom").onclick=()=>$("#detailModal").style.display="none";
+    $("#detailPrint").onclick=()=>{selected.clear();selected.add(currentDetailId);$("#detailModal").style.display="none";render();showModal()};
+    $("#detailModal").onclick=e=>{if(e.target.id==="detailModal")e.currentTarget.style.display="none"};
+    $("#notifyIncomplete").onclick=()=>showToast("미수료자 348명에게 보낼 알림 대상을 확인합니다.");
+    function showToast(msg){$("#toast").textContent=msg;$("#toast").style.display="block";setTimeout(()=>$("#toast").style.display="none",2400)}
+    render();
+  </script>
+</body>
+</html>
